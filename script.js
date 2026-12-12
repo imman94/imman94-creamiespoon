@@ -1,7 +1,7 @@
 const WA = "918240320833";
 
 const MENU = [
-  { name: "Mango Custard", desc: "Rich, creamy custard blended with real mango goodness—smooth, refreshing, and irresistibly delicious in every spoon.", price: 79, img: "assets/mango_c.webp", discount: "🔥 Bestseller" },
+  { name: "Mango Custard", desc: "Rich, creamy custard blended with real mango goodness—smooth, refreshing, and irresistibly delicious in every spoon.", price: 89, img: "assets/mango_c.webp", discount: "🔥 Bestseller" },
   { name: "Strawberry Custard", desc: "Fresh, juicy strawberries blended into rich creamy, refreshing, and bursting with fruity flavor, perfect for every craving.", price: 79, img: "assets/strawberry_c.webp" },
   { name: "Kesar Pista Custard", desc: "Rich, creamy custard with aromatic saffron and crunchy pistachios—smooth, royal, and irresistibly indulgent in every spoon.", price: 89, img: "assets/kesarP_c.webp" },
   { name: "Butterscotch Custard", desc: "Creamy caramel custard with crunchy butterscotch—sweet, rich, and delightful in every bite.", price: 89, img: "assets/buttercotch_c.webp" },
