@@ -5,6 +5,10 @@ const MENU = [
   { name: "Strawberry Custard", desc: "Fresh, juicy strawberries blended into rich creamy, refreshing, and bursting with fruity flavor, perfect for every craving.", price: 79, img: "assets/strawberry_c.webp" },
   { name: "Kesar Pista Custard", desc: "Rich, creamy custard with aromatic saffron and crunchy pistachios—smooth, royal, and irresistibly indulgent in every spoon.", price: 89, img: "assets/kesarP_c.webp" },
   { name: "Butterscotch Custard", desc: "Creamy caramel custard with crunchy butterscotch—sweet, rich, and delightful in every bite.", price: 89, img: "assets/buttercotch_c.webp" },
+  { name: "Classic Vanilla Custard", desc: "Rich and creamy vanilla flavor with a hint of vanilla.", price: 89, img: "assets/vanilla_c.webp" },
+  { name: "Mango Custard (300 ml)", desc: "Our bestselling mango custard in a bigger 300 ml tub, made with real mango and topped with fruits and nuts.", price: 219, img: "assets/mango_500.webp" },
+  { name: "Classic Vanilla Custard (300 ml)", desc: "Smooth, creamy vanilla custard in a 300 ml tub, loaded with fresh fruits.", price: 219, img: "assets/vanilla_300.webp" },
+  { name: "Classic Vanilla Custard (500 ml)", desc: "Our largest vanilla custard tub, topped with real fruits and nuts. Perfect for sharing.", price: 309, mrp: 329, img: "assets/vanilla_500.webp", discount: "Save ₹20" },
   { name: "The Ultimate Combo Pack", desc: "Two Mango Custards paired with Strawberry and Kesar Pista, perfectly balanced blend of fruity, creamy & royal indulgence.", price: 319, img: "assets/combo_pak.webp", discount: "Save ₹7" },
   { name: "The 4 in 1 Bucket Combo Pack", desc: "Can’t pick one? Get all four! A curated blend of Mango, Kesar Pista, Butterscotch & Strawberry Crafted for the perfect balance of flavor and indulgence.", price: 329, img: "assets/4_in_1_combo_pack.webp", discount: "Save ₹7" }
 ];
@@ -13,7 +17,8 @@ const FLAVORS = [
   { name: "Mango Custard", desc: "Sweet, creamy mango flavor using seasonal seasonal mangoes.", badge: "Most Popular", img: "assets/mango_c.webp" },
   { name: "Kesar Pista Custard", desc: "Premium saffron & pistachio blend, perfect for celebrations.", badge: "Premium", img: "assets/kesarP_c.webp" },
   { name: "Strawberry Custard", desc: "Fresh strawberry flavor with real fruit pieces.", badge: "Fresh", img: "assets/strawberry_c.webp" },
-  { name: "Butterscotch Custard", desc: "Rich and creamy butterscotch flavor with a hint of vanilla.", badge: "Newly Added", img: "assets/buttercotch_c.webp" }
+  { name: "Butterscotch Custard", desc: "Rich and creamy butterscotch flavor with a hint of vanilla.", badge: "Premium", img: "assets/buttercotch_c.webp" },
+  { name: "Classic Vanilla Custard", desc: "Rich and creamy vanilla flavor with a hint of vanilla.", badge: "Newly Added", img: "assets/vanilla_c.webp" }
 ];
 
 const FAQS = [
@@ -61,7 +66,7 @@ function renderMenu() {
   document.getElementById("menuGrid").innerHTML = MENU.map((m, i) => {
     const qty = getQty(m.name);
     return `
-    <article class="menu-card" data-idx="${i}" data-highlight="${!!(m.discount && m.price > 200)}">
+    <article class="menu-card" data-idx="${i}" data-highlight="${!!(m.discount && m.price > 200 && !m.mrp)}">
       <div class="img-wrap" style="cursor:zoom-in">
         <img src="${m.img}" alt="${m.name} — homemade custard, Creamie Spoon South Kolkata" loading="lazy">
         ${m.discount ? `<span class="menu-badge">${m.discount}</span>` : ""}
@@ -70,7 +75,7 @@ function renderMenu() {
         <h3>${m.name}</h3>
         <p>${m.desc}</p>
         <div class="menu-foot">
-          <span class="menu-price">₹${m.price}</span>
+          <span class="menu-price">₹${m.price}${m.mrp ? ` <s>₹${m.mrp}</s>` : ""}</span>
           <div class="menu-order-row">
             <div class="qty-stepper">
               <button class="qty-dec" data-idx="${i}">−</button>
@@ -112,7 +117,7 @@ function renderSheet() {
     return `
     <div class="sheet-row" data-idx="${i}">
       <img src="${m.img}" alt="${m.name}">
-      <div class="info"><div>${m.name}</div><div>₹${m.price}</div></div>
+      <div class="info"><div>${m.name}</div><div>₹${m.price}${m.mrp ? ` <s>₹${m.mrp}</s>` : ""}</div></div>
       <div class="sheet-right">
         <div class="sheet-qty">
           <button class="sheet-dec" data-idx="${i}">−</button>

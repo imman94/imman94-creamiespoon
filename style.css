@@ -784,6 +784,11 @@ img {
   color: var(--paper)
 }
 
+.menu-price s {
+  font-size: 1.15rem;
+  color: rgba(250, 247, 242, .55)
+}
+
 .qty-stepper {
   display: flex;
   align-items: center;
